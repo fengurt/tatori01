@@ -1,0 +1,24 @@
+# Development files
+playground/.dev.pid
+playground/.satori-dev.pid
+.satori-dev.pid
+*.pid
+
+# Logs
+/tmp/satori-dev.log
+*.log
+
+# Next.js
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

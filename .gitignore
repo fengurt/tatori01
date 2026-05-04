@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+.turbo/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & PIDs
+*.log
+*.pid
+playground/.dev.pid
+playground/.satori-dev.pid
+.satori-dev.pid
+/tmp/satori-dev.log
+
+# Tooling cache
+.eslintcache
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Docker
+.docker/

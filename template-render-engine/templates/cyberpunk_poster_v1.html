@@ -1,0 +1,87 @@
+<!-- 
+  Cyberpunk Poster Template
+  Demonstrates "Double-layer Box Model" with absolute positioning
+  
+  Features:
+  - Multi-language support (tested with long German words)
+  - Dynamic font scaling using CSS clamp()
+  - Container-based typography (cqi units)
+  - Background image support
+-->
+<div class="canvas" style="position: relative; width: 1080px; height: 1920px; overflow: hidden; background: linear-gradient(135deg, #0A1626 0%, #1a0a3e 100%);">
+    
+    <!-- Background Image Layer -->
+    {{#if bg_image_url}}
+    <div data-layer-id="background_layer" data-layer-type="image" 
+         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+        <img src="{{bg_image_url}}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.3;" alt="Background">
+    </div>
+    {{/if}}
+    
+    <!-- Main Headline Layer -->
+    <div data-layer-id="headline_layer" data-layer-type="text" 
+         style="position: absolute; top: 400px; left: 100px; width: 880px; height: 400px; z-index: 10; container-type: size;">
+        
+        <h1 style="margin: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; 
+                   font-size: clamp(32px, 15cqi, 120px); 
+                   font-weight: 900; 
+                   word-break: break-word; 
+                   text-align: center; 
+                   color: #A88B52;
+                   text-shadow: 0 4px 20px rgba(168, 139, 82, 0.5);
+                   font-family: 'Inter', 'Noto Sans', sans-serif;
+                   line-height: 1.2;
+                   padding: 20px;">
+            {{main_headline}}
+        </h1>
+    </div>
+    
+    <!-- Subtitle Layer -->
+    {{#if subtitle}}
+    <div data-layer-id="subtitle_layer" data-layer-type="text" 
+         style="position: absolute; top: 900px; left: 150px; width: 780px; height: 200px; z-index: 11; container-type: size;">
+        
+        <p style="margin: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; 
+                  font-size: clamp(18px, 8cqi, 48px); 
+                  font-weight: 500; 
+                  word-break: break-word; 
+                  text-align: center; 
+                  color: #FFFFFF;
+                  font-family: 'Inter', 'Noto Sans', sans-serif;
+                  line-height: 1.4;
+                  padding: 10px;">
+            {{subtitle}}
+        </p>
+    </div>
+    {{/if}}
+    
+    <!-- Decorative Elements -->
+    <div style="position: absolute; top: 100px; left: 100px; width: 200px; height: 4px; background: #A88B52; z-index: 5;"></div>
+    <div style="position: absolute; bottom: 100px; right: 100px; width: 200px; height: 4px; background: #A88B52; z-index: 5;"></div>
+    
+    <!-- Logo/Branding Layer -->
+    {{#if logo_text}}
+    <div data-layer-id="logo_layer" data-layer-type="text" 
+         style="position: absolute; bottom: 150px; left: 100px; width: 880px; height: 80px; z-index: 12;">
+        
+        <div style="font-size: 24px; font-weight: 700; color: #A88B52; font-family: 'Inter', sans-serif;">
+            {{logo_text}}
+        </div>
+    </div>
+    {{/if}}
+</div>
+
+<!-- External Font Loading -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+</style>
